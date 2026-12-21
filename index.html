@@ -12,7 +12,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!--
   Přehled kurzů (Vojtěch Kloud). Vede na něj produkt „Externí odkaz“ v obchodě na vojtakloud.com (Flixy).
-  Stránka nesbírá žádné údaje: žádný formulář, cookies ani skripty, písmo (Raleway) je uložené u stránky.
+  Od 21. 12. 2026 se kurz kupuje přímo tady: klik na předmět otevře okno s vloženou platbou z Flixy (embed, skript
+  Flixy a Stripe se načte až po kliknutí). Bez JavaScriptu odkaz vede na prodejní stránku na Flixy jako dřív.
+  Měření jako na skola.vojtakloud.com: značka z odkazu (?z=st2612), otevření platby a nákup podle kurzu jdou do listu
+  „Návštěvy kurzů“ v automatice přístupů; bez cookies a úložiště v prohlížeči. Písmo (Raleway) je uložené u stránky.
   Formulář „Tvůj předmět tu chybí?“ je produkt na Flixy (href="https://vojtakloud.com/p/tv-j-p-edm-t-tu-chyb-uevyci3i6").
   Přihláška 1:1 (od 8. 12. 2026) je rezervace hovoru s otázkami na Flixy (href="https://vojtakloud.com/p/hovor").
 -->
@@ -58,21 +61,27 @@
     color: var(--muted); margin: 0 0 10px 4px;
   }
   h2 span { font-weight: 400; letter-spacing: .04em; text-transform: none; }
+  h2 .sep { font-style: normal; }
 
-  .list {
-    list-style: none; margin: 0; padding: 0;
-    border: 1px solid var(--line); border-radius: 18px; background: var(--card);
-    box-shadow: var(--glow); overflow: hidden;
-  }
-  .list li + li { border-top: 1px solid var(--line); }
+  /* kurzy jako karty (21. 12. 2026, Vojta: „bublinky nebo obdélníčky“): dva sloupce, i na telefonu */
+  .list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .list li { display: flex; }
   .list a {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 15px 18px; color: var(--text); text-decoration: none;
+    position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    min-height: 104px; padding: 15px 16px 14px; color: var(--text); text-decoration: none;
+    border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--glow);
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
   }
-  .list a:hover, .list a:focus-visible { background: rgba(255, 255, 255, .06); outline: none; }
-  .course { font-weight: 600; }
-  .note { display: block; font-size: 14px; color: var(--muted); }
-  .arrow { color: var(--muted); flex: none; font-size: 18px; }
+  .list a:hover, .list a:focus-visible { transform: translateY(-2px); border-color: rgba(255, 255, 255, .5);
+    background: #141414; outline: none; }
+  .course { font-weight: 700; font-size: 17px; line-height: 1.25; }
+  .note { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .price { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .arrow { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    background: #fff; color: #000; font-size: 16px; font-weight: 700; }
+  .list li.solo { grid-column: 1 / -1; }
+  @media (max-width: 360px) { .list { grid-template-columns: 1fr; } }
 
   .missing {
     margin-top: 40px; padding: 22px 18px 20px;
@@ -94,6 +103,101 @@
 
   footer { margin-top: 44px; text-align: center; font-size: 13px; color: var(--muted); }
   footer a { color: var(--muted); }
+
+  /* Vzhled A „Barvy škol“ (Vojta 21. 12. 2026 z katalogu navrhy/katalog.html): každá škola má vlastní barvu (pruh, tečka, šipky). */
+  body { background: radial-gradient(1200px 600px at 50% -200px, #1c1c1c 0%, #000 60%) fixed; }
+  section.school { margin: 0 0 22px; padding: 18px 14px 14px; border-radius: 22px; background: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, .12); border-top: 4px solid var(--skola); }
+  section.school:nth-of-type(1) { --skola: #34d399; }
+  section.school:nth-of-type(2) { --skola: #fbbf24; }
+  section.school:nth-of-type(3) { --skola: #60a5fa; }
+  section.school h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 2px 14px; font-size: 26px; letter-spacing: .02em;
+    text-transform: none; color: var(--text); }
+  section.school h2::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--skola);
+    box-shadow: 0 0 14px var(--skola); align-self: center; }
+  section.school h2 span { font-size: 14px; color: var(--muted); letter-spacing: 0; }
+  .list a { background: #121212; border-color: rgba(255, 255, 255, .14); }
+  .list a:hover { border-color: var(--skola); background: #171717; }
+  .arrow { background: var(--skola); color: #000; }
+
+  /* plovoucí karty: „Tvůj předmět tu chybí?“ a přihláška 1:1 se zvednou jako kurzy (Vojta 21. 12.) */
+  .missing { transition: transform .15s ease, border-color .15s ease, background .15s ease; }
+  .missing:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, .5); background: #141414; }
+  /* tlačítko uvnitř se už nezvedá samo (zvedá se celý blok, jinak by se při najetí na tlačítko zvedlo dvakrát) */
+  @media (prefers-reduced-motion: reduce) { .list a, .missing { transition: none; } .list a:hover, .missing:hover { transform: none; } }
+
+  /* Kurzy jako ceník „Jídelní lístek“ (Vojta 21. 12. 2026 z navrhy/sipky.html, varianta 4): žádné kartičky, kurzy pod
+     sebou s tečkami k ceně, rámeček a barva školy z A; při najetí se název podtrhne barvou školy. */
+  @font-face { font-family: "Space Grotesk"; src: url("fonts/spacegrotesk-wght.ttf") format("truetype"); font-weight: 300 700; }
+  section.school h2 .sep { display: none; }
+  section.school h2 span { margin-left: 4px; }
+  .list { grid-template-columns: 1fr; gap: 0; }
+  .list li.solo { grid-column: auto; }
+  .list a { flex-direction: row; align-items: baseline; gap: 8px; min-height: 0; padding: 13px 4px; border: 0; border-radius: 0;
+    background: none; box-shadow: none; }
+  .list li + li a { border-top: 1px solid rgba(255, 255, 255, .08); }
+  .list a > span:first-child { flex: 0 1 auto; }
+  .list a::after { content: ""; order: 1; flex: 1; border-bottom: 2px dotted rgba(255, 255, 255, .25); transform: translateY(-4px); }
+  .card-foot { order: 2; flex: none; }
+  .course { font-size: 18px; }
+  .note { display: inline; margin: 0 0 0 6px; }
+  .price { font: 600 17px/1 "Space Grotesk", sans-serif; color: #fff; }
+  .arrow { display: none; }
+  .list a:hover, .list a:focus-visible { transform: none; background: none; }
+  .list a:hover .course { text-decoration: underline; text-decoration-color: var(--skola); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  .missing:hover { transform: none; }
+
+  /* okno s platbou (21. 12. 2026): stejná karta jako seznam kurzů, přes celou výšku na telefonu */
+  .modal { position: fixed; inset: 0; z-index: 10; display: none; align-items: flex-start; justify-content: center;
+    padding: 24px 12px; background: rgba(0, 0, 0, .78); overflow-y: auto; }
+  .modal.on { display: flex; }
+  .sheet { position: relative; width: 100%; max-width: 540px; padding: 22px 18px 18px; margin: auto 0;
+    border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: var(--glow); }
+  .sheet .school-name { font: 700 13px/1 var(--font); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  .sheet h3 { font: 700 26px/1.2 var(--font); margin: 0 40px 6px 0; }
+  .sheet .sub { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  .sheet .what { margin: 0 0 14px; }
+  .sheet .more { display: inline-block; color: var(--text); font-weight: 600; text-decoration: none; margin: 0 0 18px;
+    border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .sheet .more:hover { border-color: var(--text); }
+  .close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border: 1px solid var(--line);
+    border-radius: 50%; background: none; color: var(--text); font: 400 22px/1 var(--font); cursor: pointer; }
+  .close:hover { background: rgba(255, 255, 255, .08); }
+  .pay { border-top: 1px solid var(--line); padding-top: 16px; }
+  .pay-msg { color: var(--muted); text-align: center; padding: 18px 0; margin: 0; }
+  .pay-msg a { color: var(--text); }
+  @media (max-width: 520px) { .modal { padding: 0; } .sheet { border-radius: 0; min-height: 100%; margin: 0; border: 0; } }
+
+  /* pokladna Flixy: tmavá jako stránka; čerpá z proměnných, do jejího kontejneru se nesahá */
+  [data-flixy-checkout] {
+    /* hodnoty natvrdo: pokladna má vlastní proměnné (třeba --accent), var(--accent) by vzala jejich */
+    --flixy-checkout-font-family: "Raleway Variable", "Raleway", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --flixy-checkout-accent: #e3262f;
+    --flixy-checkout-text: #fff;
+    --flixy-checkout-text-muted: rgba(255, 255, 255, .62);
+    --flixy-checkout-page-background: #0d0d0d;
+    --flixy-checkout-surface: #0d0d0d;
+    --flixy-checkout-surface-muted: #161616;
+    --flixy-checkout-border: rgba(255, 255, 255, .22);
+    --flixy-checkout-input-background: #000;
+    --flixy-checkout-input-border: rgba(255, 255, 255, .3);
+    --flixy-checkout-input-placeholder: rgba(255, 255, 255, .42);
+    --flixy-checkout-logo-color: light;
+    --flixy-checkout-success-background: rgba(52, 211, 153, .12);
+    --flixy-checkout-success-text: #6ee7b7;
+    --flixy-checkout-warning-background: rgba(251, 146, 60, .12);
+    --flixy-checkout-warning-text: #fdba74;
+    --flixy-checkout-error-background: rgba(248, 113, 113, .12);
+    --flixy-checkout-error-text: #fca5a5;
+    --flixy-checkout-radius-md: 12px;
+    --flixy-checkout-radius-lg: 18px;
+  }
+  /* tlačítko „Použít kód“ má v neaktivním stavu světlé pozadí natvrdo v atributu style (nejde přes proměnné),
+     na tmavé stránce by bylo nečitelné; proto !important */
+  [data-flixy-element="discount-code"] button:disabled { background-color: #161616 !important;
+    color: rgba(255, 255, 255, .45) !important; }
+  /* aktivní je bílé s bílým textem; jako tlačítka rozcestníku: bílé s černým písmem */
+  [data-flixy-element="discount-code"] button:not(:disabled) { background-color: #fff !important; color: #000 !important; }
 </style>
 </head>
 <body>
@@ -102,51 +206,197 @@
 
   <header>
     <h1>Kurzy matiky pro vysokou</h1>
-    <p class="lead">Předtočené kurzy ke konkrétním předmětům. Najdi svou školu, klikni na předmět a uvidíš, co v kurzu je.</p>
+    <p class="lead">Předtočené kurzy ke konkrétním předmětům. Najdi svou školu a klikni na předmět: kurz si koupíš rovnou tady, nebo se nejdřív podíváš, co v něm je.</p>
   </header>
 
   <section class="school">
-    <h2>VŠE <span>· Vysoká škola ekonomická</span></h2>
+    <h2>VŠE <span><i class="sep">· </i>Vysoká škola ekonomická</span></h2>
     <ul class="list">
-      <li><a href="https://vojtakloud.com/p/v-e-matika-a-jok6dh8at"><span class="course">Matika A</span><span class="arrow">→</span></a></li>
-      <li><a href="https://vojtakloud.com/p/v-e-4mm101-xgjy492uw"><span class="course">4MM101</span><span class="arrow">→</span></a></li>
+      <li><a href="https://vojtakloud.com/p/v-e-matika-a-jok6dh8at" data-k="matika-a" data-page="xzqfo0hm0x6sz3t8gbu9xll62" data-skola="VŠE" data-co="zkoušky"><span><span class="course">Matika A</span></span><span class="card-foot"><span class="price">1 490 Kč</span><span class="arrow">→</span></span></a></li>
+      <li><a href="https://vojtakloud.com/p/v-e-4mm101-xgjy492uw" data-k="4mm101" data-page="adp6dhj6anp1cl40rnyn3bfzr" data-skola="VŠE" data-co="zkoušky"><span><span class="course">4MM101</span></span><span class="card-foot"><span class="price">1 490 Kč</span><span class="arrow">→</span></span></a></li>
     </ul>
   </section>
 
   <section class="school">
-    <h2>ČZU <span>· Česká zemědělská univerzita</span></h2>
+    <h2>ČZU <span><i class="sep">· </i>Česká zemědělská univerzita</span></h2>
     <ul class="list">
-      <li><a href="https://vojtakloud.com/p/emm-1-prvn-z-po-et-kpw2bu2mn"><span><span class="course">EMM 1</span><span class="note">první zápočet</span></span><span class="arrow">→</span></a></li>
-      <li><a href="https://vojtakloud.com/p/emm-1-druh-z-po-et-b53h0efhb"><span><span class="course">EMM 1</span><span class="note">druhý zápočet</span></span><span class="arrow">→</span></a></li>
-      <li><a href="https://vojtakloud.com/p/matika-pro-zu-eam-tf-info-uoii2w2jv"><span class="course">Matika EAM / TF / INFO</span><span class="arrow">→</span></a></li>
-      <li><a href="https://vojtakloud.com/p/matika-zu-po-etn-metody-xbvyr70aw"><span class="course">Početní metody</span><span class="arrow">→</span></a></li>
-      <li><a href="https://vojtakloud.com/p/matika-zu-f-p-lfd-0k09o6w9y"><span class="course">Matika FŽP / FLD</span><span class="arrow">→</span></a></li>
-      <li><a href="https://vojtakloud.com/p/matika-pro-zu-paa-k0rk65ovx"><span class="course">Matika PAA</span><span class="arrow">→</span></a></li>
-      <li><a href="https://vojtakloud.com/p/matika-pro-czu-mms"><span class="course">Matika MMS</span><span class="arrow">→</span></a></li>
+      <li><a href="https://vojtakloud.com/p/emm-1-prvn-z-po-et-kpw2bu2mn" data-k="emm1-zapocet1" data-page="tw9yd3t2dnmvgjwifxcv2nr20" data-skola="ČZU" data-co="zápočtu"><span><span class="course">EMM 1</span><span class="note">první zápočet</span></span><span class="card-foot"><span class="price">750 Kč</span><span class="arrow">→</span></span></a></li>
+      <li><a href="https://vojtakloud.com/p/emm-1-druh-z-po-et-b53h0efhb" data-k="emm1-zapocet2" data-page="ojxhhkm8fr242r5nzmu1dhf5d" data-skola="ČZU" data-co="zápočtu"><span><span class="course">EMM 1</span><span class="note">druhý zápočet</span></span><span class="card-foot"><span class="price">750 Kč</span><span class="arrow">→</span></span></a></li>
+      <li><a href="https://vojtakloud.com/p/matika-pro-zu-eam-tf-info-uoii2w2jv" data-k="eam" data-page="ph9q6ps0empplz58tt8pudffo" data-skola="ČZU" data-co="zkoušky"><span><span class="course">Matika EAM / TF / INFO</span></span><span class="card-foot"><span class="price">1 490 Kč</span><span class="arrow">→</span></span></a></li>
+      <li><a href="https://vojtakloud.com/p/matika-zu-po-etn-metody-xbvyr70aw" data-k="pm" data-page="tz4768su4lnmyxnggy9410vvj" data-skola="ČZU" data-co="zkoušky"><span><span class="course">Početní metody</span></span><span class="card-foot"><span class="price">750 Kč</span><span class="arrow">→</span></span></a></li>
+      <li><a href="https://vojtakloud.com/p/matika-zu-f-p-lfd-0k09o6w9y" data-k="fzp" data-page="qr2mx4obwr693oyukhistd3s0" data-skola="ČZU" data-co="zkoušky"><span><span class="course">Matika FŽP / FLD</span></span><span class="card-foot"><span class="price">1 490 Kč</span><span class="arrow">→</span></span></a></li>
+      <li><a href="https://vojtakloud.com/p/matika-pro-zu-paa-k0rk65ovx" data-k="paa" data-page="bd982nk76plcroha9c7qcvwpj" data-skola="ČZU" data-co="zkoušky"><span><span class="course">Matika PAA</span></span><span class="card-foot"><span class="price">1 490 Kč</span><span class="arrow">→</span></span></a></li>
+      <!-- MMS: embed zapnutý, ale API Flixy vrací PAGE_NOT_FOUND (21. 12. 2026), zatím odkaz na prodejní stránku; až půjde: data-k="mms" data-page="n9hunji232girchth4xz3lwwf" data-skola="ČZU" data-co="zkoušky" -->
+      <li><a href="https://vojtakloud.com/p/matika-pro-czu-mms"><span><span class="course">Matika MMS</span></span><span class="card-foot"><span class="price">1 490 Kč</span><span class="arrow">→</span></span></a></li>
     </ul>
   </section>
 
   <section class="school">
-    <h2>IES <span>· FSV UK</span></h2>
+    <h2>IES <span><i class="sep">· </i>FSV UK</span></h2>
     <ul class="list">
-      <li><a href="https://vojtakloud.com/p/ies-matematika-1-73afne9ei"><span class="course">Matematika 1</span><span class="arrow">→</span></a></li>
+      <li class="solo"><a href="https://vojtakloud.com/p/ies-matematika-1-73afne9ei" data-k="ies" data-page="gdv1339sk0kxyulqky0y7f6d0" data-skola="IES" data-co="zkoušky"><span><span class="course">Matematika 1</span></span><span class="card-foot"><span class="price">1 490 Kč</span><span class="arrow">→</span></span></a></li>
     </ul>
   </section>
 
   <section class="missing">
     <h3>Tvůj předmět tu chybí?</h3>
     <p>Napiš mi, na jaké jsi škole a z čeho máš zkoušku. Podle toho vybírám, jaký kurz udělám příště.</p>
-    <a class="button" href="https://vojtakloud.com/p/tv-j-p-edm-t-tu-chyb-uevyci3i6">Napsat, co potřebuju →</a>
+    <a class="button" href="https://vojtakloud.com/p/tv-j-p-edm-t-tu-chyb-uevyci3i6">Napsat, co potřebuju</a>
   </section>
 
   <!-- Přihláška na program na jednu zkoušku (8. 12. 2026): rezervace hovoru s otázkami na Flixy -->
   <section class="missing one">
     <h3><span class="dot"></span>Chceš zkoušku dát se mnou 1:1?</h3>
     <p>Projdu tvoje písemky, postavím ti plán do dne zkoušky a připravím tě na ni osobně. Klidně i k předmětu, který tu není. Je to placená spolupráce 1:1, takže vyjde dráž než kurz.</p>
-    <a class="button" href="https://vojtakloud.com/p/hovor">Vyplnit přihlášku →</a>
+    <a class="button" href="https://vojtakloud.com/p/hovor">Vyplnit přihlášku</a>
   </section>
 
   <footer>Vojtěch Kloud · <a href="https://vojtakloud.com">vojtakloud.com</a> · <a href="https://vojtakloud.com/gdpr">Ochrana osobních údajů</a></footer>
 </main>
+
+<!-- Okno s platbou: obsah doplní skript podle kurzu, na který člověk klikl -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-nazev">
+  <div class="sheet">
+    <button class="close" type="button" aria-label="Zavřít" data-close>×</button>
+    <p class="school-name" id="m-skola"></p>
+    <h3 id="m-nazev"></h3>
+    <p class="sub" id="m-sub"></p>
+    <p class="what" id="m-co"></p>
+    <a class="more" id="m-vic" href="#">Celá stránka kurzu</a>
+    <div class="pay"><p class="pay-msg" id="m-msg">Načítám platbu…</p><div id="m-mount"></div></div>
+  </div>
+</div>
+
+<script>
+// Měření (21. 12. 2026, stejně jako skola.vojtakloud.com): návštěva, otevření platby (s kurzem) a chyba platby jdou se
+// značkou z odkazu (?z=st2612) do listu „Návštěvy kurzů“ v automatice přístupů. Nákup zapisuje děkovací stránka.
+// Bez cookies a úložiště v prohlížeči; posílá se jen značka, kurz, doména, odkud člověk přišel, aplikace a mobil/počítač.
+// Každá událost (u platby každý kurz) nejvýš jednou za načtení. Lokální náhled, jiná adresa a roboti nic neposílají.
+const MERENI = {
+  url: "https://script.google.com/macros/s/AKfycbw2bl44rErHdZxOkjOy-179hPoNK8M2zv9CH0pOVVivPWAMDnHehcB1QIVfZtTnrh2D/exec",
+  host: "kurzy.vojtakloud.com",
+};
+const CHECKOUT_JS = "https://moje.flixy.cz/embed/v1/checkout.js";
+
+const mereni = (() => {
+  const q = new URLSearchParams(location.search), ua = navigator.userAgent;
+  const cista = s => String(s || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9-]/g, "").slice(0, 16);
+  const znacka = cista(q.get("z")) || (q.get("utm_source") ? cista("utm-" + q.get("utm_source")) : "");
+  let odkud = "";
+  try { const r = new URL(document.referrer); if (r.hostname !== location.hostname) odkud = r.hostname; } catch (e) {}
+  const app = /Instagram/.test(ua) ? "ig" : /musical_ly|TikTok|Bytedance/i.test(ua) ? "tt"
+    : /Messenger|Orca-Android/.test(ua) ? "ms" : /FBAN|FBAV|FB_IAB/.test(ua) ? "fb" : "";
+  const zap = MERENI.url && location.hostname === MERENI.host && !navigator.webdriver
+    && !/bot|crawl|spider|headless|lighthouse|preview/i.test(ua);
+  const poslano = {};
+  const posli = (u, k) => {
+    const klic = u + ":" + (k || "");
+    if (!zap || poslano[klic]) return;
+    poslano[klic] = true;
+    const p = new URLSearchParams({ u, s: "kurzy", k: k || "", z: znacka, o: odkud, a: app,
+      m: /Mobi|Android|iPhone|iPad/.test(ua) ? "mobil" : "pc" });
+    try { fetch(MERENI.url + "?" + p, { credentials: "omit", keepalive: true, mode: "no-cors", cache: "no-store" }).catch(() => {}); } catch (e) {}
+  };
+  // děkovací stránka dostane značku, doménu, kurz a částku v adrese a nákup zapíše sama
+  const kDekujeme = (url, k, cena) => {
+    if (typeof url !== "string" || !url) url = "dekujeme.html";
+    try {
+      const u = new URL(url, location.href);
+      if (u.hostname !== location.hostname) return url;
+      if (znacka) u.searchParams.set("z", znacka);
+      if (odkud) u.searchParams.set("o", odkud);
+      if (k) u.searchParams.set("k", k);
+      if (Number.isFinite(cena)) u.searchParams.set("c", cena);
+      return u.href;
+    } catch (e) { return url; }
+  };
+  const nav = performance.getEntriesByType("navigation")[0];
+  if (!nav || nav.type === "navigate") {
+    const vidim = () => { if (document.visibilityState !== "visible") return;
+      document.removeEventListener("visibilitychange", vidim); posli("navsteva"); };
+    document.addEventListener("visibilitychange", vidim); vidim();
+  }
+  return { platba: k => posli("platba", k), chyba: k => posli("chyba", k), kDekujeme };
+})();
+
+// Vložená platba z Flixy: skript se načte až po prvním kliknutí na kurz (kdo nekupuje, k Flixy ani Stripe se nepřipojí).
+// Každý kurz má vlastní ID platební stránky (data-page, Flixy → produkt → Možnosti → Embed platebního formuláře).
+// Měření Flixy (Meta, GA) je vypnuté: setConsent bez souhlasu. Do kontejneru pokladny se nezapisuje (React), pro
+// každý kurz se vloží do nového prázdného divu. Když se platba nenačte, zůstane odkaz na prodejní stránku.
+const $ = s => document.querySelector(s);
+const modal = $("#modal"), msg = $("#m-msg"), mount = $("#m-mount");
+let skript = null, handle = null, aktualni = null;
+
+function nactiSkript() {
+  if (window.FlixyCheckout) return Promise.resolve();
+  if (skript) return skript;
+  skript = new Promise((ok, chyba) => {
+    window.addEventListener("flixy-checkout-ready", () => ok(), { once: true });
+    const s = document.createElement("script");
+    s.src = CHECKOUT_JS; s.async = true; s.crossOrigin = "anonymous";
+    s.onerror = () => { skript = null; chyba(new Error("skript")); };
+    document.head.appendChild(s);
+  });
+  return skript;
+}
+
+function otevri(a) {
+  const k = a.dataset.k, nazev = a.querySelector(".course").textContent, note = a.querySelector(".note");
+  aktualni = k;
+  $("#m-skola").textContent = a.closest("section").querySelector("h2").firstChild.textContent.trim();
+  $("#m-nazev").textContent = nazev;
+  $("#m-sub").textContent = note ? note.textContent : "";
+  $("#m-sub").hidden = !note;
+  $("#m-co").textContent = "Videa s postupy na typy příkladů, které se u " + (a.dataset.co || "zkoušky") +
+    " objevují. Přístup máš 6 měsíců od nákupu.";
+  $("#m-vic").href = a.href;
+  modal.classList.add("on");
+  document.body.style.overflow = "hidden";
+  mereni.platba(k);
+
+  if (handle) { try { handle.unmount(); } catch (e) {} handle = null; }
+  mount.replaceChildren();
+  const cil = document.createElement("div");
+  mount.appendChild(cil);
+  msg.hidden = false;
+  msg.textContent = "Načítám platbu…";
+  const selhalo = () => {
+    if (aktualni !== k) return;
+    cil.hidden = true; msg.hidden = false;
+    msg.innerHTML = "";
+    msg.append("Platbu se nepodařilo načíst. ");
+    const odkaz = document.createElement("a"); odkaz.href = a.href; odkaz.textContent = "Koupit na stránce kurzu";
+    msg.append(odkaz);
+    mereni.chyba(k);
+  };
+  new MutationObserver((_, o) => { if (cil.childElementCount && !cil.hidden) { msg.hidden = true; o.disconnect(); } })
+    .observe(cil, { childList: true });
+  nactiSkript().then(() => {
+    if (aktualni !== k) return;
+    try {
+      window.FlixyCheckout.setConsent({ marketing: false, analytics: false });
+      let cena;
+      handle = window.FlixyCheckout.mount(cil, { pageId: a.dataset.page, locale: "cs", onError: selhalo,
+        onConversion: d => { if (d && d.event === "purchase") cena = Number(d.orderPrice); },
+        onSuccess: url => location.assign(mereni.kDekujeme(url, k, cena)) });
+    } catch (e) { selhalo(); }
+  }, selhalo);
+}
+
+function zavri() {
+  modal.classList.remove("on");
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-page]");
+  if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); otevri(a); return; }
+  if (e.target === modal || e.target.closest("[data-close]")) zavri();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("on")) zavri(); });
+// odkaz rovnou na kurz: kurzy.vojtakloud.com/?k=paa (i se značkou ?z=…) otevře okno s jeho platbou
+const hned = new URLSearchParams(location.search).get("k");
+if (hned) { const a = document.querySelector('a[data-k="' + hned.replace(/[^a-z0-9-]/g, "") + '"]'); if (a) otevri(a); }
+</script>
 </body>
 </html>

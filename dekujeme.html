@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Díky, kurz je tvůj · Vojtěch Kloud</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!--
+  Děkovací stránka po zaplacení kurzu přes vloženou platbu na kurzy.vojtakloud.com (21. 12. 2026). Flixy sem
+  přesměruje (Možnosti → Embed → URL přesměrování po nákupu). Texty stejné jako děkovací stránky kurzů na Flixy
+  (8. 12. 2026): „Díky, kurz je tvůj“, přístup přišel do mailu, přihláška 1:1. Design jako rozcestník (index.html).
+  Měření nákupu: viz skript dole (stejná pravidla jako na rozcestníku).
+-->
+<style>
+  @font-face {
+    font-family: "Raleway Variable"; font-style: normal; font-display: swap; font-weight: 100 900;
+    src: url("fonts/raleway-latin-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+      U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "Raleway Variable"; font-style: normal; font-display: swap; font-weight: 100 900;
+    src: url("fonts/raleway-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+      U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  :root {
+    --bg: #000; --text: #fff; --muted: rgba(255, 255, 255, .62); --line: rgba(255, 255, 255, .22);
+    --card: #0d0d0d; --glow: 0 0 22px rgba(255, 255, 255, .07);
+    --font: "Raleway Variable", "Raleway", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--font); }
+  main { max-width: 540px; margin: 0 auto; padding: 20px 16px 56px; }
+  .back { display: inline-block; color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 0; }
+  .back:hover { color: var(--text); }
+  header { margin: 22px 0 26px; }
+  h1 { font: 700 34px/1.15 var(--font); margin: 0 0 12px; }
+  .lead { margin: 0 0 10px; }
+  .muted { color: var(--muted); margin: 0; }
+  .box { margin-top: 30px; padding: 22px 18px 20px; border: 1px solid var(--line); border-radius: 18px;
+    background: var(--card); box-shadow: var(--glow); }
+  .box h2 { font: 700 24px/1.2 var(--font); margin: 0 0 8px; }
+  .box p { color: var(--muted); margin: 0 0 18px; }
+  .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #e81223; margin-right: 10px; vertical-align: 2px; }
+  .button { display: block; text-align: center; padding: 14px; border-radius: 12px; font-weight: 700; color: #000;
+    background: #fff; text-decoration: none; }
+  .button:hover { background: rgba(255, 255, 255, .88); }
+  footer { margin-top: 44px; text-align: center; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Kurzy matiky pro vysokou</a>
+
+  <header>
+    <h1>Díky, kurz je tvůj</h1>
+    <p class="lead">Přístup do kurzu ti právě přišel do mailu, je v něm odkaz rovnou do kurzu.</p>
+    <p class="muted">Mail nikde? Mrkni do spamu nebo do Hromadné pošty, občas tam zapadne.</p>
+  </header>
+
+  <section class="box">
+    <h2><span class="dot"></span>Chceš zkoušku dát se mnou 1:1?</h2>
+    <p>Jestli nechceš zkoušku nechat náhodě, připravím tě na ni osobně až do dne zkoušky. Je to placená spolupráce 1:1, takže vyjde dráž než kurz.</p>
+    <a class="button" href="https://vojtakloud.com/p/hovor">Vyplnit přihlášku →</a>
+  </section>
+
+  <footer>Vojtěch Kloud · <a href="https://vojtakloud.com">vojtakloud.com</a> · <a href="https://vojtakloud.com/gdpr">Ochrana osobních údajů</a></footer>
+</main>
+<script>
+// Měření nákupu: rozcestník sem pošle značku, doménu, kurz a částku v adrese (?z=&o=&k=&c=), nákup se zapíše jednou
+// při novém načtení do listu „Návštěvy kurzů“. Bez cookies a úložiště; lokální náhled a roboti nic neposílají.
+(() => {
+  const url = "https://script.google.com/macros/s/AKfycbw2bl44rErHdZxOkjOy-179hPoNK8M2zv9CH0pOVVivPWAMDnHehcB1QIVfZtTnrh2D/exec";
+  const ua = navigator.userAgent, nav = performance.getEntriesByType("navigation")[0];
+  if (location.hostname !== "kurzy.vojtakloud.com" || navigator.webdriver || (nav && nav.type !== "navigate")
+    || /bot|crawl|spider|headless|lighthouse|preview/i.test(ua)) return;
+  const q = new URLSearchParams(location.search);
+  const cista = (s, n) => String(s || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9.-]/g, "").slice(0, n);
+  const app = /Instagram/.test(ua) ? "ig" : /musical_ly|TikTok|Bytedance/i.test(ua) ? "tt"
+    : /Messenger|Orca-Android/.test(ua) ? "ms" : /FBAN|FBAV|FB_IAB/.test(ua) ? "fb" : "";
+  const c = q.get("c");
+  const p = new URLSearchParams({ u: "nakup", s: "kurzy", z: cista(q.get("z"), 16).replace(/\./g, ""), k: cista(q.get("k"), 24).replace(/\./g, ""),
+    o: cista(q.get("o"), 80), a: app, m: /Mobi|Android|iPhone|iPad/.test(ua) ? "mobil" : "pc" });
+  if (c && /^\d{1,6}(\.\d{1,2})?$/.test(c)) p.set("kc", c);
+  try { fetch(url + "?" + p, { credentials: "omit", keepalive: true, mode: "no-cors", cache: "no-store" }).catch(() => {}); } catch (e) {}
+})();
+</script>
+</body>
+</html>
