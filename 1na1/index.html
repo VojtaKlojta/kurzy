@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Příprava na zkoušku 1:1 · Vojtěch Kloud</title>
+<meta property="og:title" content="Příprava na zkoušku 1:1 · Vojtěch Kloud">
+<!--
+  Měřené přesměrování na přihlášku 1:1 (Vojtěch Kloud, 22. 12. 2026): přihláška je na Flixy a návštěvy podle story
+  tam měřit nejdou. Stránka zapíše návštěvu do listu „Návštěvy kurzů“ (kurz „1na1“, značka „st2612-1na1“, ať se
+  nemíchá s rozcestníkem) a hned pošle člověka dál. Cíl se mění jen v CIL. Bez cookies a úložiště, pravidla jako
+  na rozcestníku (index.html o složku výš). Odkaz: kurzy.vojtakloud.com/1na1/?z=st2612
+-->
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #000; color: #fff;
+    font: 17px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: #fff; }
+</style>
+<noscript><meta http-equiv="refresh" content="0; url=https://vojtakloud.com/p/hovor"></noscript>
+</head>
+<body>
+<p><a id="dal" href="https://vojtakloud.com/p/hovor">Otevřít přihlášku na přípravu 1:1</a></p>
+<script>
+(() => {
+  const CIL = "https://vojtakloud.com/p/hovor";
+  const URL_MERENI = "https://script.google.com/macros/s/AKfycbw2bl44rErHdZxOkjOy-179hPoNK8M2zv9CH0pOVVivPWAMDnHehcB1QIVfZtTnrh2D/exec";
+  const ua = navigator.userAgent, nav = performance.getEntriesByType("navigation")[0];
+  try {
+    if (location.hostname === "kurzy.vojtakloud.com" && !navigator.webdriver && !(nav && nav.type !== "navigate")
+      && !/bot|crawl|spider|headless|lighthouse|preview/i.test(ua)) {
+      const z = String(new URLSearchParams(location.search).get("z") || "").toLowerCase().normalize("NFD")
+        .replace(/[^a-z0-9-]/g, "").slice(0, 11);   // 11 + „-1na1“ = 16, víc skript nebere
+      let o = "";
+      try { const r = new URL(document.referrer); if (r.hostname !== location.hostname) o = r.hostname; } catch (e) {}
+      const a = /Instagram/.test(ua) ? "ig" : /musical_ly|TikTok|Bytedance/i.test(ua) ? "tt"
+        : /Messenger|Orca-Android/.test(ua) ? "ms" : /FBAN|FBAV|FB_IAB/.test(ua) ? "fb" : "";
+      const p = new URLSearchParams({ u: "navsteva", s: "kurzy", k: "1na1", z: z === "test" || !z ? z : z + "-1na1", o, a,
+        m: /Mobi|Android|iPhone|iPad/.test(ua) ? "mobil" : "pc" });
+      // keepalive: zápis odejde, i když se stránka hned přesměruje
+      fetch(URL_MERENI + "?" + p, { credentials: "omit", keepalive: true, mode: "no-cors", cache: "no-store" }).catch(() => {});
+    }
+  } catch (e) {}
+  // replace: tlačítko Zpět nevrátí člověka do přesměrování
+  setTimeout(() => location.replace(CIL), 150);
+})();
+</script>
+</body>
+</html>
