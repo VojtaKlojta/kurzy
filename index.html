@@ -104,13 +104,15 @@
   footer { margin-top: 44px; text-align: center; font-size: 13px; color: var(--muted); }
   footer a { color: var(--muted); }
 
-  /* Vzhled A „Barvy škol“ (Vojta 21. 12. 2026 z katalogu navrhy/katalog.html): každá škola má vlastní barvu (pruh, tečka, šipky). */
+  /* Vzhled A „Barvy škol“ (Vojta 21. 12. 2026 z katalogu navrhy/katalog.html): každá škola má vlastní barvu (pruh, tečka,
+     hrana kláves). Barvy z webů škol (22. 12.): VŠE #009ee0 = logo, ČZU #73be46 = zelená czu.cz (zelená z loga #016a40 je na
+     černé skoro neviditelná), IES #e8562f = web a ikona ies.fsv.cuni.cz. */
   body { background: radial-gradient(1200px 600px at 50% -200px, #1c1c1c 0%, #000 60%) fixed; }
   section.school { margin: 0 0 22px; padding: 18px 14px 14px; border-radius: 22px; background: #0a0a0a;
     border: 1px solid rgba(255, 255, 255, .12); border-top: 4px solid var(--skola); }
-  section.school:nth-of-type(1) { --skola: #34d399; }
-  section.school:nth-of-type(2) { --skola: #fbbf24; }
-  section.school:nth-of-type(3) { --skola: #60a5fa; }
+  section.school:nth-of-type(1) { --skola: #009ee0; }
+  section.school:nth-of-type(2) { --skola: #73be46; }
+  section.school:nth-of-type(3) { --skola: #e8562f; }
   section.school h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 2px 14px; font-size: 26px; letter-spacing: .02em;
     text-transform: none; color: var(--text); }
   section.school h2::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--skola);
@@ -126,26 +128,46 @@
   /* tlačítko uvnitř se už nezvedá samo (zvedá se celý blok, jinak by se při najetí na tlačítko zvedlo dvakrát) */
   @media (prefers-reduced-motion: reduce) { .list a, .missing { transition: none; } .list a:hover, .missing:hover { transform: none; } }
 
-  /* Kurzy jako ceník „Jídelní lístek“ (Vojta 21. 12. 2026 z navrhy/sipky.html, varianta 4): žádné kartičky, kurzy pod
-     sebou s tečkami k ceně, rámeček a barva školy z A; při najetí se název podtrhne barvou školy. */
+  /* Kurzy jako klávesy (Vojta 22. 12. 2026, varianta 2 z navrhy/klik.html): spodní hrana v barvě školy, stisk ji zamáčkne. */
   @font-face { font-family: "Space Grotesk"; src: url("fonts/spacegrotesk-wght.ttf") format("truetype"); font-weight: 300 700; }
+  section.school { padding-bottom: 20px; }
   section.school h2 .sep { display: none; }
   section.school h2 span { margin-left: 4px; }
-  .list { grid-template-columns: 1fr; gap: 0; }
-  .list li.solo { grid-column: auto; }
-  .list a { flex-direction: row; align-items: baseline; gap: 8px; min-height: 0; padding: 13px 4px; border: 0; border-radius: 0;
-    background: none; box-shadow: none; }
-  .list li + li a { border-top: 1px solid rgba(255, 255, 255, .08); }
-  .list a > span:first-child { flex: 0 1 auto; }
-  .list a::after { content: ""; order: 1; flex: 1; border-bottom: 2px dotted rgba(255, 255, 255, .25); transform: translateY(-4px); }
-  .card-foot { order: 2; flex: none; }
-  .course { font-size: 18px; }
+  .list { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+  .list a { flex-direction: row; align-items: center; gap: 10px; min-height: 58px; padding: 12px 16px; border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 12px; background: #242424; box-shadow: 0 5px 0 var(--skola); -webkit-tap-highlight-color: transparent;
+    transition: transform .08s ease, box-shadow .08s ease, background .15s ease; }
+  .course { font-size: 17px; }
   .note { display: inline; margin: 0 0 0 6px; }
-  .price { font: 600 17px/1 "Space Grotesk", sans-serif; color: #fff; }
+  .card-foot { flex: none; }
+  .price { font: 600 17px/1 "Space Grotesk", sans-serif; color: #fff; white-space: nowrap; }
   .arrow { display: none; }
-  .list a:hover, .list a:focus-visible { transform: none; background: none; }
-  .list a:hover .course { text-decoration: underline; text-decoration-color: var(--skola); text-decoration-thickness: 3px; text-underline-offset: 5px; }
-  .missing:hover { transform: none; }
+  .list a:hover, .list a:focus-visible { transform: none; background: #242424; border-color: rgba(255, 255, 255, .2); }
+  .list a:focus-visible { outline: 3px solid #fff; outline-offset: 7px; }
+  @media (hover: hover) { .list a:hover { background: #333; border-color: rgba(255, 255, 255, .4); } }
+  .list a:active { transform: translateY(5px); box-shadow: 0 0 0 var(--skola); background: #333; }
+  /* spodní bloky ustoupí, aby jako hlavní tlačítka působily kurzy */
+  .missing:hover { transform: none; border-color: var(--line); background: var(--card); }
+  .missing .button { background: none; color: var(--text); border: 1px solid rgba(255, 255, 255, .45); }
+  .missing .button:hover { background: rgba(255, 255, 255, .1); }
+
+  /* Šířky: telefon jeden sloupec, tablet totéž širší, počítač dva sloupce (vlevo VŠE, IES a chybějící předmět, vpravo ČZU). */
+  @media (min-width: 600px) { main { max-width: 640px; padding: 28px 24px 64px; } h1 { font-size: 42px; } }
+  @media (min-width: 900px) {
+    main { max-width: 1040px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto auto 1fr; column-gap: 22px;
+      grid-template-areas: "zpet zpet" "hlava hlava" "vse czu" "ies czu" "chybi czu" "jedna jedna" "pata pata"; }
+    .back { grid-area: zpet; justify-self: start; }
+    header { grid-area: hlava; }
+    .lead { max-width: 62ch; }
+    section.school:nth-of-type(1) { grid-area: vse; }
+    section.school:nth-of-type(2) { grid-area: czu; }
+    section.school:nth-of-type(3) { grid-area: ies; }
+    .missing { grid-area: chybi; margin: 0 0 22px; }
+    .missing.one { grid-area: jedna; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 260px; column-gap: 32px; align-items: center; padding: 26px; }
+    .missing.one p { margin: 0; }
+    .missing.one .button { grid-column: 2; grid-row: 1 / span 2; }
+    footer { grid-area: pata; }
+  }
 
   /* okno s platbou (21. 12. 2026): stejná karta jako seznam kurzů, přes celou výšku na telefonu */
   .modal { position: fixed; inset: 0; z-index: 10; display: none; align-items: flex-start; justify-content: center;
@@ -393,6 +415,8 @@ document.addEventListener("click", e => {
   if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); otevri(a); return; }
   if (e.target === modal || e.target.closest("[data-close]")) zavri();
 });
+// iPhone ukazuje stisk (:active) jen na stránce s posluchačem dotyku
+document.addEventListener("touchstart", () => {}, { passive: true });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("on")) zavri(); });
 // odkaz rovnou na kurz: kurzy.vojtakloud.com/?k=paa (i se značkou ?z=…) otevře okno s jeho platbou
 const hned = new URLSearchParams(location.search).get("k");
