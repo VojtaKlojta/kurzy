@@ -19,6 +19,17 @@
   Formulář „Tvůj předmět tu chybí?“ je produkt na Flixy (href="https://vojtakloud.com/p/tv-j-p-edm-t-tu-chyb-uevyci3i6").
   Přihláška 1:1 (od 8. 12. 2026) je rezervace hovoru s otázkami na Flixy (href="https://vojtakloud.com/p/hovor").
 -->
+<script>
+// Nabíhání zdola (Vojta 22. 12. 2026, varianta 1 z navrhy/animace.html): tady se obsah jen schová, ať neproblikne; pustí ho skript pod </main>.
+// Ne při omezeném pohybu, návratu zpět a u odkazu rovnou na kurz (?k=…). Pojistka: kdyby skript selhal, po 3 s je vidět všechno.
+{
+  const n = performance.getEntriesByType("navigation")[0], c = document.documentElement.classList;
+  if (window.IntersectionObserver && Element.prototype.animate && !(n && n.type === "back_forward")
+    && !matchMedia("(prefers-reduced-motion: reduce)").matches && !new URLSearchParams(location.search).has("k")) {
+    c.add("nabeh"); setTimeout(() => c.remove("nabeh"), 3000);
+  }
+}
+</script>
 <style>
   /* Raleway (stejné písmo jako prodejní stránky na Flixy), SIL OFL, z @fontsource-variable/raleway */
   @font-face {
@@ -169,6 +180,8 @@
     footer { grid-area: pata; }
   }
 
+  html.nabeh main > *, html.nabeh .list li { opacity: 0; }
+
   /* okno s platbou (21. 12. 2026): stejná karta jako seznam kurzů, přes celou výšku na telefonu */
   .modal { position: fixed; inset: 0; z-index: 10; display: none; align-items: flex-start; justify-content: center;
     padding: 24px 12px; background: rgba(0, 0, 0, .78); overflow-y: auto; }
@@ -275,6 +288,35 @@
 
   <footer>Vojtěch Kloud · <a href="https://vojtakloud.com">vojtakloud.com</a> · <a href="https://vojtakloud.com/gdpr">Ochrana osobních údajů</a></footer>
 </main>
+
+<script>
+// Deska školy i klávesy vyplouvají zdola těsně po sobě; co je níž, naběhne, až k tomu člověk doposouvá. Hýbe se jen transform a opacity.
+if (document.documentElement.classList.contains("nabeh")) {
+  const MS = 560, KROK = 55, KRIVKA = "cubic-bezier(.2, .75, .25, 1)", hrana = px => `0 ${px}px 0 var(--skola)`;
+  const kusy = [...document.querySelectorAll("main > *, .list li")];
+  kusy.forEach(k => { k.style.opacity = 0; });
+  document.documentElement.classList.remove("nabeh");
+  let volno = 0;   // kdy smí naběhnout další prvek, aby šly plynule po sobě i při rychlém posunu
+  const io = new IntersectionObserver(zaznamy => {
+    const ted = performance.now(), vidim = zaznamy.filter(z => z.isIntersecting);
+    vidim.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top).forEach(({ target: k }) => {
+      io.unobserve(k);
+      volno = Math.max(ted, volno);
+      const delay = Math.min(volno - ted, 700); volno += KROK;
+      k.style.opacity = "";
+      k.animate([{ opacity: 0, transform: "translateY(36px)" }, { opacity: 1, offset: .6 }, { opacity: 1, transform: "none" }],
+        { delay, duration: MS, easing: KRIVKA, fill: "backwards" });
+      // jemný stisk hned po dojetí: klávesa klesne o polovinu hrany a vrátí se
+      if (k.matches("li")) k.firstElementChild.animate([{ transform: "none", boxShadow: hrana(5) },
+        { transform: "translateY(2.5px)", boxShadow: hrana(2.5) }, { transform: "none", boxShadow: hrana(5) }],
+        { delay: delay + MS * .85, duration: 460, easing: "ease-in-out" });
+    });
+    // co prudký posun přeskočil (je nad obrazem), se ukáže rovnou, ať při cestě zpět nejsou prázdná místa
+    if (vidim.length) kusy.forEach(k => { if (k.style.opacity === "0" && k.getBoundingClientRect().bottom < 0) { io.unobserve(k); k.style.opacity = ""; } });
+  }, { rootMargin: "0px 0px -4% 0px" });
+  kusy.forEach(k => io.observe(k));
+}
+</script>
 
 <!-- Okno s platbou: obsah doplní skript podle kurzu, na který člověk klikl -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-nazev">
